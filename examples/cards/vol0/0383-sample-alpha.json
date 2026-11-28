@@ -1,0 +1,17 @@
+{
+ "issue":{"kind":"HCO PL","date":"1 JANUARY 2000","issue_no":null,"revised":null,
+   "title":"SAMPLE ISSUE ALPHA","series":["SAMPLE SERIES 1"],"vol":0,
+   "printed_pages":[383,384],"library_pages":[415,416],"refs":[]},
+ "one_line":"Sample issue, sample line.",
+ "applies_to":["sample alpha"],
+ "definitions":[],
+ "rules":[{"id":"r1","when":"a sample begins","who":"the sample member","must":"do","text":"Sample rule line one.","page":384}],
+ "procedures":[{"name":"SAMPLE STEPS","steps":[
+    {"n":1,"text":"Locate the sample record.","page":384},
+    {"n":2,"text":"Sign the sample register.","page":384},
+    {"n":3,"text":"File the sample copy.","page":384},
+    {"n":4,"text":"Send the sample notice.","page":384}],"end":null}],
+ "products_and_stats":[{"post":"the sample member","product":"a produced sample","stat":null,"page":383}],
+ "penalties_or_ethics":[],
+ "program_ideas":[]
+}

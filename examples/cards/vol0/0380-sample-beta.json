@@ -1,0 +1,14 @@
+{
+ "issue":{"kind":"HCO PL","date":"2 FEBRUARY 2000","issue_no":null,"revised":null,
+   "title":"SAMPLE ISSUE BETA","series":["SAMPLE FINANCE SERIES"],"vol":0,
+   "printed_pages":[380,382],"library_pages":[412,414],"refs":[]},
+ "one_line":"Sample accounts line.",
+ "applies_to":["sample accounts","sample finance"],
+ "definitions":[],
+ "rules":[{"id":"r1","when":"a sample invoice is due","who":"the sample treasury","must":"do","text":"Sample finance rule.","page":381}],
+ "procedures":[{"name":"SAMPLE ACCOUNTS STEPS","steps":[
+    {"n":1,"text":"Sample finance step.","page":380}],"end":null}],
+ "products_and_stats":[],
+ "penalties_or_ethics":[{"text":"Sample penalty line.","page":382}],
+ "program_ideas":[]
+}

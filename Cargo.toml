@@ -1,0 +1,19 @@
+[package]
+name = "ksw-policy-engine"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "KSW policy engine: search and cite policy issues from your own library. No model, no network, no AI inside."
+
+[lib]
+name = "policy_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "policy-engine"
+path = "src/main.rs"
+
+[dependencies]
+
+[profile.release]
+opt-level = 3
