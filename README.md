@@ -14,6 +14,7 @@ Nine: Closing the door on any possibility of incorrect technology.
 Ten: Closing the door on incorrect application.
 
 — HCO PL 7 Feb. 65, Keeping Scientology Working Series 1, Management Series Vol 0 p. 12.
+This program serves KSW (Keeping Scientology Working) .5 (Applying the technology) and .6 (Seeing that the technology is correctly applied).
 
 A small, dependency-free Rust program that puts the administrative policy of Scientology — the
 HCO Policy Letters, HCO Bulletins, Organization Executive Course and Management Series — into
