@@ -1,5 +1,20 @@
 # ksw-policy-engine
 
+## Keeping Scientology Working
+
+One: Having the correct technology.
+Two: Knowing the technology.
+Three: Knowing it is correct.
+Four: Teaching correctly the correct technology.
+Five: Applying the technology.
+Six: Seeing that the technology is correctly applied.
+Seven: Hammering out of existence incorrect technology.
+Eight: Knocking out incorrect applications.
+Nine: Closing the door on any possibility of incorrect technology.
+Ten: Closing the door on incorrect application.
+
+— HCO PL 7 Feb. 65, Keeping Scientology Working Series 1, Management Series Vol 0 p. 12.
+
 A small, dependency-free Rust program that puts the administrative policy of Scientology — the
 HCO Policy Letters, HCO Bulletins, Organization Executive Course and Management Series — into
 software: **indexed, found, applied and checked**, from one binary with **no model, no network and
@@ -31,6 +46,21 @@ It is built for a person at a desk and for a program that needs to ask "what doe
 this, and were all its steps done?". Every answer quotes the card's own line with its printed page;
 anything that is the program's own judgment (the synonym table, the MET/OPEN test) is labelled
 `(ours)`. The engine **refers to** the issues and never replaces them: open the cited page.
+
+## Use cases
+
+- **An agent about to act on a post.** It asks `policy-engine for "<its action>"` and gets the issues that govern it, their steps and the product, before it acts.
+- **An agent or executive checking work done.** `policy-engine check --act "<what was done>"` lists each required step MET or OPEN, so an omitted step is seen before it becomes a problem.
+- **A Qual or ethics terminal.** Someone carries out a non-policy; it finds the governing issue and refers the person to the page, never to a summary.
+- **A student or staff member.** Find which issue covers a subject and open the whole printed page in their own copy.
+- **A program builder.** Another program calls the local HTTP door (`/for`, `/check`) so its own actions carry the issue they apply.
+
+## About the books
+
+The books are not included, to respect their copyright. Use the PDF copy you already have. If you don't have one, the official books are published by Bridge Publications: https://www.bridgepub.com · 1-888-885-5005 · info@bridgepub.com
+
+This software is free. We sell nothing, and earn no commission or referral from Bridge or anyone else.
+
 
 ## Settings (all optional; no private defaults)
 
