@@ -89,6 +89,12 @@ dropped and never silently corrected. A card marked that way must not be cited a
 words until a reader fixes it. This is the program's central rule: nothing is deleted; problems are
 shown, not hidden.
 
+## Privacy: no telemetry, ever
+
+This software collects no data. No telemetry, no analytics, no tracking, no account, nothing about you or your machine is sent to us or anyone. It makes no network calls; its HTTP door listens only on your own machine (127.0.0.1) unless you choose otherwise. If you see a program sending data out, it is not from this project.
+
+Found a bug? Tell us: open an issue on this repository with what you did and what happened. We read every report. We never ask for your private data.
+
 ## Credits and citation
 
 The policy this program indexes was written by **L. Ron Hubbard**. The engine itself ships none of
