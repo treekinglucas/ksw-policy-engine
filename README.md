@@ -31,6 +31,20 @@ The program works on two things you supply:
    `section`, `content`). The `page` command reads a whole printed page from it; the quote gate
    checks every quoted line against it, so a card can never quietly alter the issue it cites.
 
+## Start here
+
+**Recommended: let your AI set it up.** Paste this into an AI coding assistant (Claude Code, or
+any AI that can run commands on your computer):
+
+```
+Please set up ksw-policy-engine on my computer by following the file SETUP-WITH-AI.md at https://github.com/treekinglucas/ksw-policy-engine. Explain each step to me in plain words, and stop and ask me before installing anything or changing my system settings.
+```
+
+**Prefer to do it yourself?** Follow [SETUP-BY-HAND.md](SETUP-BY-HAND.md) — about 15 minutes.
+
+You need a Mac or Linux computer, the `sqlite3` program (already on macOS; one `apt install` on
+Ubuntu or Debian), and internet for the one-time download. Windows runs it only inside WSL.
+
 ## What it does
 
 ```
@@ -50,11 +64,26 @@ anything that is the program's own judgment (the synonym table, the MET/OPEN tes
 
 ## Use cases
 
-- **An agent about to act on a post.** It asks `policy-engine for "<its action>"` and gets the issues that govern it, their steps and the product, before it acts.
-- **An agent or executive checking work done.** `policy-engine check --act "<what was done>"` lists each required step MET or OPEN, so an omitted step is seen before it becomes a problem.
-- **A Qual or ethics terminal.** Someone carries out a non-policy; it finds the governing issue and refers the person to the page, never to a summary.
-- **A student or staff member.** Find which issue covers a subject and open the whole printed page in their own copy.
-- **A program builder.** Another program calls the local HTTP door (`/for`, `/check`) so its own actions carry the issue they apply.
+*The examples use the program's short name. If your shell does not find it, use the full path from SETUP-BY-HAND.md, such as `./target/release/policy-engine`.*
+
+- **An agent about to act on a post.** It asks `policy-engine for "<its action>"` and gets the issues that govern it, their steps and the product, before it acts. It helps because the action starts from the written issue, not from memory. Example: `policy-engine for "send the weekly report"`
+- **An agent or executive checking work done.** `policy-engine check --act "<what was done>"` lists each required step MET or OPEN, so an omitted step is seen before it becomes a problem. It helps because the check is a list, not an opinion. Example: `policy-engine check --who "the crew lead" --act "closed the job and filed the invoice"`
+- **A Qual or ethics terminal.** Someone carries out a non-policy; it finds the governing issue and refers the person to the page, never to a summary. It helps because the reference is the page itself. Example: `policy-engine find "non-existence formula"`
+- **A student or staff member.** Find which issue covers a subject and open the whole printed page in their own copy. It helps because the answer is read in context, with its date and page. Example: `policy-engine page 0 383`
+- **A program builder.** Another program calls the local HTTP door (`/for`, `/check`) so its own actions carry the issue they apply. It helps because every automated action can name its policy. Example: `curl "http://127.0.0.1:7717/for?q=send+the+weekly+report"`
+
+**Everyday uses**
+
+- **A small business owner writing a repeatable procedure.** Put the steps in a card, then run `check` on each job to see which steps were actually done. It helps because a missed step is visible before the customer notices. Example: `policy-engine check --who "the job lead" --act "finished the repair and gave the receipt"`
+- **A study group or class preparing a subject.** Find the issues on the subject, then read the whole printed page together. It helps because the group works from the page, not from someone's summary. Example: `policy-engine find "conditions formulas"`
+- **A writer or editor checking a quotation.** The quote gate checks each quoted line against the stated page before the quotation is used. It helps because an altered or mis-paged quote is caught. Example: `policy-engine index` (then read `QUOTE-NOT-FOUND.md`)
+- **A volunteer organiser keeping a club's procedures in one place.** One card per procedure gives every helper the same steps and the same page. It helps because the procedure is written once and checked the same way each time. Example: `policy-engine card "the procedure title"`
+
+**Agent and automation uses**
+
+- **An agent before it reports done.** It runs `check` against its own act and fixes every OPEN step before it reports. It helps because "done" has a written test. Example: `policy-engine check --who "the agent" --act "prepared and sent the report"`
+- **A nightly audit script.** It asks the local HTTP door for each action's governing issue and writes the citations into its log. It helps because the log points to pages instead of opinions. Example: `curl "http://127.0.0.1:7717/check?who=the+agent&act=prepared+the+report"`
+- **A program attaching the governing issue to its own action.** It calls `/for` before it writes anything, so the output carries the reference. It helps because the software can show its policy basis. Example: `curl "http://127.0.0.1:7717/find?q=hat+writeup"`
 
 ## About the books
 
